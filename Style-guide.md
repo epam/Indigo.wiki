@@ -18,7 +18,11 @@ Table of Contents
     * [5.1 Parameter Ordering](#51-parameter-ordering)
     * [5.2 Write Short Functions](#52-write-short-functions)
   * [6 Indigo specific components](#6-indigo-specific-components)
-  * [7 C++11 features](#7-c11-features)
+    * [6.1 DECL_ERROR and IMPL_ERROR macros](#61-decl_error-and-impl_error-macros)
+    * [6.2 QS_DEF macro](#62-qs_def-macro)
+    * [6.3 TL_CP_DECL, CP_DECL and other](#63-tl_cp_decl-cp_decl-and-other)
+    * [6.4 Indigo utility classes](#64-indigo-utility-classes)
+  * [7 C  11 features](#7-c11-features)
     * [7.1 auto](#71-auto)
     * [7.2 Iterators](#72-iterators)
   * [8 Naming](#8-naming)
@@ -31,7 +35,13 @@ Table of Contents
     * [8.7 Constant Names](#87-constant-names)
     * [8.8 Function Names](#88-function-names)
     * [8.9 Macro Names](#89-macro-names)
-
+  * [9 Formatting](#9-formatting)
+    * [9.1 Line Length](#91-line-length)
+    * [9.2 Spaces vs. Tabs](#92-spaces-vs-tabs)
+    * [9.3 Open and close parenthesis](#93-open-and-close-parenthesis)
+    * [9.4 Namespace Formatting](#94-namespace-formatting)
+    * [9.5 Class Format](#95-class-format)
+    * [9.6 General spaces rules](#96-general-spaces-rules)
 
 
 # 1 Overview 
@@ -149,7 +159,7 @@ Delegating and inheriting constructors are two different features, both introduc
 
 ``` cpp
     X::X(const string& name) : name_(name) {
-      ...
+       ...
     }
 
     X::X() : X("") {}
@@ -194,14 +204,91 @@ We recognize that long functions are sometimes appropriate, so no hard limit is 
 
 # 6 Indigo specific components
 
+## 6.1 DECL_ERROR and IMPL_ERROR macros
+
+`DECL_ERROR` is used to defined Exception for a user class. `IMPL_ERROR` is a second part which should be defined in cpp file
+
+``` cpp
+    // my_class.h
+
+    class MyClass
+    {
+    public:
+    ...
+    DECL_ERROR;
+
+    //my_class.cpp
+    IMPL_ERROR(MyClass, "custom error prefix");
+
+    MyClass::MyClass() {
+    ...
+
+
+```
+
+## 6.2 QS_DEF macro
+
+`QS_DEF` macro creates a quasi-static (local thread static) variable. 
+It is useful if your code creates this variable many times and you cannot move variable out 
+of loop scope (for example when you have it inside a function)
+
+
+``` cpp
+
+    void MyClass::myCoolFunction () {
+       QS_DEF(Array<char>, curline);
+       ...
+```
+## 6.3 TL_CP_DECL, CP_DECL and other
+
+`TL_CP_DECL` macro does the same as `QS_DEF` but it is applied for a class fields. 
+The special macro should be defined both for header and cpp files in this cases. See example below
+
+``` cpp
+
+    // my_class.h
+
+    class MyClass
+    {
+    public:
+    ...
+    CP_DECL;
+    TL_CP_DECL(Array<int>, _offsets);
+
+
+    //my_class.cpp
+    CP_DEF(MyClass);
+
+    MyClass::MyClass () :
+        CP_INIT, TL_CP_GET(_offsets)
+
+
+```
+
+## 6.4 Indigo utility classes
+
+Indigo contains collection of useful classes in `common/base_cpp` and `common/base_c`. Here is the list of most common used:
+
+* `Array` can be used for simple types. For example `Array<char>` `Array<int>`
+* `ObjArray` is used when you type is not copyable and class has constructrs with one or none parameters . `ObjArray<Object>`
+* `PtrArray` is used when you just want to keep pointers for your objects. 
+* `AutoPtr` auto_ptr similar structure. Light-weight
+* `Scanner` is basic input stream class
+* `Output` is basic output stream class
+* `RedBlackMap` is basic map structure
+* Other
+
+
 # 7 C++11 features
 
 ## 7.1 auto
 
-Use auto to avoid type names that are just clutter. Continue to use manifest type declarations when it helps readability, and never use auto for anything but local variables.
+Use auto to avoid type names that are just clutter. Continue to use manifest type declarations when it helps readability, 
+and never use auto for anything but local variables.
 
 
-In C++11, a variable whose type is given as auto will be given a type that matches that of the expression used to initialize it. You can use auto either to initialize a variable by copying, or to bind a reference.
+In C++11, a variable whose type is given as auto will be given a type that matches that of 
+the expression used to initialize it. You can use auto either to initialize a variable by copying, or to bind a reference.
 
 ``` cpp
     vector<string> v;
@@ -216,10 +303,9 @@ User iterators and create an iterable types for your classes if needed. Iterate 
 
 ``` cpp
     for (auto i : graph.vertices()) {
-        const Vertex &v = graph.getVertex(i);
-        ...
+       const Vertex &v = graph.getVertex(i);
+       ...
 ```
-
 
 # 8 Naming
 
@@ -274,11 +360,11 @@ Data members of classes, both static and non-static, are named like ordinary non
 
 ``` cpp
     class TableInfo {
-      ...
-     private:
-      string table_name_;  // OK - underscore at end.
-      string tablename_;   // OK.
-      static Pool<TableInfo>* pool_;  // OK.
+       ...
+    private:
+       string table_name_;  // OK - underscore at end.
+       string tablename_;   // OK.
+       static Pool<TableInfo>* pool_;  // OK.
     };
 ```
 
@@ -337,7 +423,130 @@ Macros should be named `UPPER_UNDESCORED`
     #define PI_ROUNDED 3.0
 ```
 
+# 9 Formatting
 
+Coding style and formatting are pretty arbitrary, but a project is much easier to follow if everyone uses the same style. Individuals may not agree with every aspect of the formatting rules, and some of the rules may take some getting used to, but it is important that all project contributors follow the style rules so that they can all read and understand everyone's code easily.
+
+
+## 9.1 Line Length
+
+Each line of text in your code should be at most `80 characters` long.
+
+We recognize that this rule is controversial, but so much existing code already adheres to it, and we feel that consistency is important.
+
+## 9.2 Spaces vs. Tabs
+
+Use only spaces, and indent `3 spaces` at a time.
+
+We use spaces for indentation. Do not use tabs in your code. You should set your editor to emit spaces when you hit the tab key.
+
+## 9.3 Open and close parenthesis
+
+We don't have any special formals for parenthesis. You can do on the same string or on next string. The same string is more widely used though.
+
+
+Return type on the same line as function name, parameters on the same line if they fit. Wrap parameter lists which do not fit on a single line as you would wrap arguments in a function call.
+
+Functions look like this:
+
+``` cpp
+    ReturnType ClassName::FunctionName(Type par_name1, Type par_name2) {
+       doSomething();
+       ...
+    }
+```
+
+
+If you have too much text to fit on one line:
+
+``` cpp
+    ReturnType ClassName::ReallyLongFunctionName(Type par_name1, Type par_name2,
+                                                 Type par_name3) {
+       DoSomething();
+       ...
+    }
+```
+
+
+## 9.4 Namespace Formatting
+
+The contents of namespaces are not indented.
+
+Namespaces do not add an extra level of indentation. For example, use:
+
+``` cpp
+    namespace indigo {
+
+    void foo() {  // Correct.  No extra indentation within namespace.
+      ...
+    }
+
+    }  // namespace
+```
+
+
+## 9.5 Class Format
+
+Sections in public, protected and private order, each are not indented.
+
+The basic format for a class declaration (lacking the comments, see Class Comments for a discussion of what comments are needed) is:
+
+``` cpp
+    class MyClass : public OtherClass {
+    public:      // Note no space indent!
+       MyClass();  // Regular 3 space indent.
+       explicit MyClass(int var);
+       ~MyClass() {}
+
+       void someFunction();
+       void someFunctionThatDoesNothing() {
+       }
+
+
+    private:
+       bool _someInternalFunction();
+
+       int _some_var;
+       int _some_other_var;
+    };
+``` 
+
+Things to note:
+
+* Any base class name should be on the same line as the subclass name, subject to the 80-column limit.
+* The public:, protected:, and private: keywords should be not indented
+* The public section should be first, followed by the protected and finally the private section.
+
+## 9.6 General spaces rules
+
+Use spaces and empty strings to make your code more understandable. 
+
+``` cpp
+
+    if (b) {          // Space after the keyword in conditions and loops.
+
+    } else {          // Spaces around else.
+
+    }
+
+    while (test) {}   // There is usually no space inside parentheses.
+    switch (i) {
+    for (int i = 0; i < 5; ++i) {
+
+    // For loops always have a space after the semicolon.
+    for (; i < 5; ++i) {
+       ...
+
+    // Range-based for loops always have a space before and after the colon.
+    for (auto x : counts) {
+       ...
+    }
+    switch (i) {
+       case 1:         // No space before colon in a switch case.
+         ...
+       case 2: break;  // Use a space after a colon if there's code after it.
+
+```
 
 
 
