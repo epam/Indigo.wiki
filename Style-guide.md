@@ -362,9 +362,9 @@ Data members of classes, both static and non-static, are named like ordinary non
     class TableInfo {
        ...
     private:
-       string table_name_;  // OK - underscore at end.
-       string tablename_;   // OK.
-       static Pool<TableInfo>* pool_;  // OK.
+       string _table_name;  // OK - underscore at begin.
+       string _tablename;   // OK.
+       static Pool<TableInfo>* _pool;  // OK.
     };
 ```
 
