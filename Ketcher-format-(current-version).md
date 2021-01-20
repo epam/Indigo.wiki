@@ -183,7 +183,7 @@
 
 ```
 ### Hydrogen isotopes
-
+```
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "hiso",
