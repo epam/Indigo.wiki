@@ -1,5 +1,6 @@
 ### Molecule schema
 
+```
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "Molecule",
@@ -82,9 +83,11 @@
 		}
 	}
 }
-
+```
 
 === Atom schema
+
+```
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
 	"title": "Atom",
@@ -97,8 +100,7 @@
 			"title": "Label",
 			"type": "string",
 			"enum": [
-				"H",
-				"He",
+				"H", "He",
 				"Li",
 				"Be",
 				"B",
@@ -350,6 +352,7 @@
 		}
 	}
 }
+```
 
 === Hydrogen isotopes
 
