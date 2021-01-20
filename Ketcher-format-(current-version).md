@@ -83,10 +83,9 @@
 		}
 	}
 }
-
-
 ```
-=== Atom schema
+
+### Atom schema
 
 ```
 {
@@ -247,7 +246,7 @@
 }
 
 ```
-=== Hydrogen isotopes
+### Hydrogen isotopes
 
 {
 	"$schema": "http://json-schema.org/draft-07/schema#",
@@ -284,7 +283,7 @@
 }
 
 ```
-=== R-Site
+### R-Site
 
 ```
 {
@@ -334,7 +333,7 @@
 }
 
 ```
-=== Atom list
+### Atom list
 
 ```
 {
@@ -386,7 +385,7 @@
 }
 
 ```
-=== Bond
+### Bond
 
 ```
 {
@@ -468,7 +467,7 @@
 }
 
 ```
-=== S-Group
+### S-Group
 
 ```
 {
