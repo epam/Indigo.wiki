@@ -12,12 +12,7 @@
 		"stereoFlag": {
 			"title": "Stereo Flag",
 			"type": "string",
-			"enum": [
-				"ABS",
-				"AND",
-				"OR",
-				"Mixed"
-			]
+			"enum": [ "ABS", "AND", "OR", "Mixed" ]
 		},
 		"atoms": {
 			"title": "Atoms",
@@ -128,22 +123,7 @@
 		"explicitValence": {
 			"title": "Valence",
 			"type": "integer",
-			"enum": [
-				-1,
-				0,
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10,
-				11,
-				12
-			]
+			"enum": [ -1,0,1,2,3,4,5,6,7,8,9,10,11,12 ]
 		},
 		"isotope": {
 			"title": "Isotope",
@@ -153,59 +133,27 @@
 		"radical": {
 			"title": "Radical",
 			"type": "integer",
-			"enum": [
-				0,
-				2,
-				1,
-				3
-			]
+			"enum": [ 0, 2, 1, 3 ]
 		},
 		"attachmentPoints": {
 			"title": "R-Group attachment points",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2,
-				3
-			]
+			"enum": [ 0, 1, 2, 3 ]
 		},
 		"stereoParity": {
 			"title": "Stereo parity configuration",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2,
-				3
-			]
+			"enum": [ 0, 1, 2, 3 ]
 		},
 		"ringBondCount": {
 			"title": "Ring bond count",
 			"type": "integer",
-			"enum": [
-				0,
-				-2,
-				-1,
-				2,
-				3,
-				4
-			]
+			"enum": [ 0, -2, -1, 2, 3, 4 ]
 		},
 		"substitutionCount": {
 			"title": "Substitution count",
 			"type": "integer",
-			"enum": [
-				0,
-				-2,
-				-1,
-				1,
-				2,
-				3,
-				4,
-				5,
-				6
-			]
+			"enum": [ 0, -2, -1, 1, 2, 3, 4, 5, 6 ]
 		},
 		"unsaturatedAtom": {
 			"title": "Unsaturated atom",
@@ -214,15 +162,7 @@
 		"hCount": {
 			"title": "H-count",
 			"type": "integer",
-			"enum": [
-				-1,
-				0,
-				1,
-				2,
-				3,
-				4,
-				5
-			]
+			"enum": [ -1, 0, 1, 2, 3, 4, 5 ]
 		},
 		"mapping": {
 			"title": "Atom-atom mapping",
@@ -232,11 +172,7 @@
 		"invRet": {
 			"title": "Inversion",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2
-			]
+			"enum": [ 0, 1, 2 ]
 		},
 		"exactChangeFlag": {
 			"title": "Exact change",
@@ -322,12 +258,7 @@
 		"attachmentPoints": {
 			"title": "R-Group attachment points",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2,
-				3
-			]
+			"enum": [ 0, 1, 2, 3 ]
 		}
 	}
 }
@@ -374,12 +305,7 @@
 		"attachmentPoints": {
 			"title": "R-Group attachment points",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2,
-				3
-			]
+			"enum": [ 0, 1, 2, 3 ]
 		}
 	}
 }
@@ -399,20 +325,7 @@
 		"type": {
 			"title": "Bond type",
 			"type": "integer",
-			"enum": [
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10,
-				11,
-				12
-			]
+			"enum": [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ]
 		},
 		"atoms": {
 			"title": "Atoms",
@@ -426,42 +339,22 @@
 		"stereo": {
 			"title": "Bond stereo type",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2,
-				3
-			]
+			"enum": [ 0, 1, 2, 3 ]
 		},
 		"topology": {
 			"title": "Topology",
 			"type": "integer",
-			"enum": [
-				0,
-				1,
-				2
-			]
+			"enum": [ 0, 1, 2 ]
 		},
 		"center": {
 			"title": "Reacting Center",
 			"type": "integer",
-			"enum": [
-				0,
-				-1,
-				1,
-				2,
-				4,
-				8,
-				12
-			]
+			"enum": [ 0, -1, 1, 2, 4, 8, 12 ]
 		},
 		"stereobox": {
 			"title": "Stereo box",
 			"type": "integer",
-			"enum": [
-				0,
-				1
-			]
+			"enum": [ 0, 1 ]
 		}
 	}
 }
@@ -494,9 +387,7 @@
 					"key": "GEN",
 					"properties": {
 						"type": {
-							"enum": [
-								"GEN"
-							]
+							"enum": [ "GEN" ]
 						}
 					}
 				},
@@ -508,9 +399,7 @@
 					],
 					"properties": {
 						"type": {
-							"enum": [
-								"MUL"
-							]
+							"enum": [ "MUL" ]
 						},
 						"mul": {
 							"title": "Repeat count",
@@ -542,11 +431,7 @@
 						"connectivity": {
 							"title": "Repetition rule",
 							"type": "string",
-							"enum": [
-								"HT",
-								"HH",
-								"EU"
-							]
+							"enum": [ "HT", "HH", "EU" ]
 						}
 					}
 				},
@@ -555,12 +440,10 @@
 					"title": "Superatom",
 					"properties": {
 						"type": {
-							"enum": [
-								"SUP"
-							]
+							"enum": [ "SUP" ]
 						},
 						"name": {
-							"title": "Superatom name",
+							"title": "Super-atom name",
 							"type": "string",
 							"minLength": 1
 						}
@@ -576,19 +459,11 @@
 					],
 					"properties": {
 						"type": {
-							"enum": [
-								"DAT"
-							]
+							"enum": [ "DAT" ]
 						},
 						"context": {
 							"title": "Context",
-							"enum": [
-								"Fragment",
-								"Multifragment",
-								"Bond",
-								"Atom",
-								"Group"
-							]
+							"enum": [ "Fragment", "Multifragment", "Bond", "Atom", "Group" ]
 						},
 						"fieldName": {
 							"title": "Field name",
