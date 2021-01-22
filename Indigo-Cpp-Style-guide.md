@@ -78,7 +78,7 @@ This guard benefits that it cannot accidently be broken by using the same macros
 
 This makes the code shorter.
 
-Both guards can be used together, however when using `#pragma once` guard, the #define guard is ineffective.
+Both guards can be used together, however, when using the `#pragma once` guard, the `#define` guard is ineffective.
 
 
 ## 2.3 Forward Declarations
@@ -113,7 +113,9 @@ The code after the forward declaration is compiled until the declared item is re
        ReactionAutoLoader (const Array<char> &arr);
        ReactionAutoLoader (const char *);
 ```
+
     reaction_auto_loader.cpp:
+
 ``` cpp
     #include "reaction/reaction_auto_loader.h"
     ...
@@ -121,7 +123,7 @@ The code after the forward declaration is compiled until the declared item is re
     #include "reaction/reaction.h"
     #include "reaction/query_reaction.h"
     ...
-    // using Scanner, Reaction, QueryReaction...
+    // use Scanner, Reaction, QueryReaction...
  
 ```
 
@@ -132,6 +134,7 @@ Define functions inline only when they are small, say, **10 lines** or less.
 You can declare functions in a way that allows the compiler to expand them inline rather than calling them through the usual function call mechanism.
 
 Inlining a function can generate more efficient object code, as long as the inlined function is small. Feel free to inline accessors and mutators, and other short, performance-critical functions.
+
 
 # 3 Scoping
 
@@ -231,6 +234,7 @@ We recognize that long functions are sometimes appropriate, so no hard limit is 
 `DECL_ERROR` is used to defined Exception for a user class. `IMPL_ERROR` is a second part which should be defined in cpp file
 
     my_class.h:
+
 ``` cpp
 
     class MyClass
@@ -241,6 +245,7 @@ We recognize that long functions are sometimes appropriate, so no hard limit is 
 ```
 
     my_class.cpp:
+
 ``` cpp
 
     IMPL_ERROR(MyClass, "custom error prefix");
@@ -353,19 +358,19 @@ Examples of acceptable file names:
 
 Header files should have `.h` extension. Source files should have `.cpp` extension. Source files those are designed to be included as piece of code in other source files can have `.inc` extension.
 
-Using other extensions like `.hpp', `.hxx`, `.cpp`, or `.cxx` are not recommended.
+Using other extensions, like `.hpp`, `.hxx`, or `.cxx` are not recommended.
 Violations are acceptable for third-party code.
 
 ## 8.2 Namespace Names
 
-Namespace names are all lower-case, with words separated by underscores. Top-level namespace names are based on the project name . Avoid collisions between nested namespaces and well-known top-level namespaces.
+Namespace names are all lower-case, with words separated by underscores. Top-level namespace names are based on the project name. Avoid collisions between nested namespaces and well-known top-level namespaces.
 
-The top-level namespace is `indigo`.
+The top-level namespace is "indigo".
 
 ```cpp
     namespace indigo {
     namespace my_namespace {
-...
+    ...
     } // namespace my_namespace 
     } // namespace indigo
 ```
@@ -445,7 +450,7 @@ Variables declared `constexpr` or `const`, and whose value is fixed for the dura
 ```
 
 
-All such variables with static storage duration (i.e. static and global, see Storage Duration for details) should be named this way. 
+All such variables with static storage duration (i.e. static and global) should be named this way. 
 
 ## 8.9 Function Names
 
@@ -506,7 +511,7 @@ Functions look like this:
     }
 ```
 
-If you have 3 parameters or more those don't fit on one line, start each parameter on a new line with corresponding indent (aligned to the first parameter):
+If you have 3 parameters or more, or parameters don't fit on one line, start each parameter on a new line with corresponding indent (aligning to the first parameter):
 
 ``` cpp
     ReturnType ClassName::ReallyLongFunctionName(Type par_name1, 
@@ -528,7 +533,6 @@ or
        ...
     }
 ```
-
 
 
 ## 9.4 Namespace Formatting
@@ -576,7 +580,7 @@ The basic format for a class declaration is:
 
 Things to note:
 
-* Any base class name should be on the same line as the subclass name unless fit.
+* Any base class name should be on the same line as the subclass name unless doesn't fit.
 * The `public:`, `protected:`, and `private:` keywords should be not indented.
 * The public section should be first, followed by the protected and finally the private section.
 
