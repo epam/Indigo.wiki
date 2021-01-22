@@ -4,8 +4,9 @@ Table of Contents
   * [1 Overview](#1-overview)
   * [2 Header Files](#2-header-files)
     * [2.1 The #define Guard](#21-the-define-guard)
-    * [2.2 Forward Declarations](#22-forward-declarations)
-    * [2.3 Inline Functions](#23-inline-functions)
+    * [2.2 The #pragma once Guard](#22-the-pragma-once-guard)
+    * [2.3 Forward Declarations](#23-forward-declarations)
+    * [2.4 Inline Functions](#24-inline-functions)
   * [3 Scoping](#3-scoping)
     * [3.1 Namespaces](#31-namespaces)
   * [4 Classes](#4-classes)
@@ -27,14 +28,15 @@ Table of Contents
     * [7.2 Iterators](#72-iterators)
   * [8 Naming](#8-naming)
     * [8.1 File Names](#81-file-names)
-    * [8.2 Type Names](#82-type-names)
-    * [8.3 Variable Names](#83-variable-names)
-    * [8.4 Class Data Members](#84-class-data-members)
-    * [8.5 Struct Data Members](#85-struct-data-members)
-    * [8.6 Global Variables](#86-global-variables)
-    * [8.7 Constant Names](#87-constant-names)
-    * [8.8 Function Names](#88-function-names)
-    * [8.9 Macro Names](#89-macro-names)
+    * [8.2 Namespace Names](#82-namespace-names)
+    * [8.3 Type Names](#83-type-names)
+    * [8.4 Variable Names](#83-variable-names)
+    * [8.5 Class Data Members](#84-class-data-members)
+    * [8.6 Struct Data Members](#85-struct-data-members)
+    * [8.7 Global Variables](#86-global-variables)
+    * [8.8 Constant Names](#87-constant-names)
+    * [8.9 Function Names](#88-function-names)
+    * [8.10 Macro Names](#810-macro-names)
   * [9 Formatting](#9-formatting)
     * [9.1 Line Length](#91-line-length)
     * [9.2 Spaces vs. Tabs](#92-spaces-vs-tabs)
@@ -469,7 +471,7 @@ Regular public functions should be named `lowerCamelCase`. Private function shou
 
 ```
 
-## 8.9 Macro Names
+## 8.10 Macro Names
 
 Macros should be named `UPPER_UNDESCORED`
 
