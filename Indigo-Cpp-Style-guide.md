@@ -7,6 +7,8 @@ Table of Contents
     * [2.2 The #pragma once Guard](#22-the-pragma-once-guard)
     * [2.3 Forward Declarations](#23-forward-declarations)
     * [2.4 Inline Functions](#24-inline-functions)
+    * [2.5 Names and Order of Includes](#25-names-and-order-of-includes)
+    * [2.6 Precompiled Headers](#26-precompiled-headers)
   * [3 Scoping](#3-scoping)
     * [3.1 Namespaces](#31-namespaces)
   * [4 Classes](#4-classes)
@@ -136,6 +138,44 @@ Define functions inline only when they are small, say, **10 lines** or less.
 You can declare functions in a way that allows the compiler to expand them inline rather than calling them through the usual function call mechanism.
 
 Inlining a function can generate more efficient object code, as long as the inlined function is small. Feel free to inline accessors and mutators, and other short, performance-critical functions.
+
+## 2.5 Names and Order of Includes
+
+Include headers in the following order: the header corresponding to the current Cpp file, C system headers, C++ standard library headers, other libraries' headers, your project's headers.
+
+Include headers as descendants of the project's source directory, using relative directory prefix with Unix-style slashes wherever possible, for example:
+```
+#include "indigo_internal.h"
+#include "base_cpp/output.h"
+#include "base_cpp/profiling.h"
+#include "base_cpp/temporary_thread_obj.h"
+#include "molecule/molecule_fingerprint.h"
+```
+
+When including headers from other projects or third-party libraries, include them as descendants of the corresponding project's source or include directory and add the corresponding directory to your project's include paths. For example:
+```
+#include <tinyxml.h> 
+#include <rapidjson/document.h>
+#include "molecule/molecule_3d_constraints.h"
+#include "molecule/molecule_arom_match.h"
+```
+
+Provided that the following paths are added to include directories compiler option (just as an example):
+- "~/Indigo/third_party/tinyxml/include"
+- "~/Indigo/third_party/rapidjson"
+- "~/Indigo"
+
+
+Use double quotes (`"header_name.h"`) to refer a header file in your or neighbor project.
+
+Use angle brackets (`<library.h>`) to refer header from third-party or standard set of headers. 
+
+
+## 2.6 Precompiled Headers
+
+Do **not** include precompiled headers explicitly since such code can hardly be reused in client projects without modifications. Overriding the precompiled header with client's one can drastically distort the functionality and performance of the original source code.
+
+However, you can speedup compilation with precompilation features depending on the compiler in use without modification the code.
 
 
 # 3 Scoping
