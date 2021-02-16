@@ -19,20 +19,27 @@
 				"nodes": {
 					"type": "array",
 					"items": {
-						"type": "object",
-						"properties": {
-							"$ref": {
-								"type": "string",
-								"anyOf": [
-									{
-										"pattern": "^mol\\d+"
-									},
-									{
-										"pattern": "^rg[1-9]\\d*"
+						"anyOf": [
+							{
+								"$ref": "#/definitions/simpleObject"
+							},
+							{
+								"type": "object",
+								"properties": {
+									"$ref": {
+										"type": "string",
+										"anyOf": [
+											{
+												"pattern": "^mol\\d+"
+											},
+											{
+												"pattern": "^rg[1-9]\\d*"
+											}
+										]
 									}
-								]
+								}
 							}
-						}
+						]
 					}
 				}
 			}
@@ -46,7 +53,6 @@
 			"$ref": "#/definitions/molecule"
 		}
 	}
-
 ```
 
 ### Molecule schema
@@ -60,7 +66,6 @@
 			],
 			"properties": {
 				"stereoFlag": {
-					"title": "Stereo Flag",
 					"type": "string",
 					"enum": [
 						"ABS",
@@ -73,7 +78,6 @@
 					"const": "molecule"
 				},
 				"atoms": {
-					"title": "Atoms",
 					"type": "array",
 					"items": {
 						"anyOf": [
@@ -105,13 +109,7 @@
 								"bonds"
 							]
 						},
-						"bonds": {
-							"type": "array",
-							"items": {
-								"type": "integer"
-							}
-						},
-						"atoms": {
+						"items": {
 							"type": "array",
 							"items": {
 								"type": "integer"
@@ -129,13 +127,7 @@
 								"bonds"
 							]
 						},
-						"bonds": {
-							"type": "array",
-							"items": {
-								"type": "integer"
-							}
-						},
-						"atoms": {
+						"items": {
 							"type": "array",
 							"items": {
 								"type": "integer"
@@ -148,6 +140,7 @@
 				}
 			}
 		}
+
 ```
 
 ### Atom schema
@@ -160,17 +153,7 @@
 			],
 			"properties": {
 				"label": {
-					"anyOf": [
-						{
-							"$ref": "#/definitions/atom_label"
-						},
-						{
-							"$ref": "#/definitions/hydrogen_isotope_label"
-						},
-						{
-							"$ref": "#/definitions/special_label"
-						}
-					]
+					"type": "string"
 				},
 				"location": {
 					"type": "array",
@@ -263,7 +246,6 @@
 					"type": "boolean"
 				},
 				"hCount": {
-					"title": "H-count",
 					"type": "integer",
 					"enum": [
 						-1,
@@ -293,7 +275,9 @@
 			}
 		}
 ```
+
 ### Atom list schema
+
 ```
 		"atomlist": {
 			"type": "object",
@@ -309,7 +293,6 @@
 					"type": "boolean"
 				},
 				"location": {
-					"title": "Location",
 					"type": "array",
 					"items": {
 						"type": "number",
@@ -320,17 +303,7 @@
 					"type": "array",
 					"minItems": 2,
 					"items": {
-						"anyOf": [
-							{
-								"$ref": "#/definitions/atom_label"
-							},
-							{
-								"$ref": "#/definitions/hydrogen_isotope_label"
-							},
-							{
-								"$ref": "#/definitions/special_label"
-							}
-						]
+						"type": "string"
 					}
 				},
 				"attachmentPoints": {
@@ -343,7 +316,6 @@
 					]
 				}
 			}
-		}
 ```
 ### Bond schema
 
@@ -372,7 +344,6 @@
 					]
 				},
 				"atoms": {
-					"title": "Atoms",
 					"type": "array",
 					"minItems": 2,
 					"maxItems": 2,
@@ -381,7 +352,6 @@
 					}
 				},
 				"stereo": {
-					"title": "Bond stereo type",
 					"type": "integer",
 					"enum": [
 						0,
@@ -391,7 +361,6 @@
 					]
 				},
 				"topology": {
-					"title": "Topology",
 					"type": "integer",
 					"enum": [
 						0,
@@ -400,7 +369,6 @@
 					]
 				},
 				"center": {
-					"title": "Reacting Center",
 					"type": "integer",
 					"enum": [
 						0,
@@ -413,7 +381,6 @@
 					]
 				},
 				"stereobox": {
-					"title": "Stereo box",
 					"type": "integer",
 					"enum": [
 						0,
@@ -624,7 +591,6 @@
 					"const": "rgroup"
 				},
 				"atoms": {
-					"title": "Atoms",
 					"type": "array",
 					"items": {
 						"anyOf": [
@@ -656,13 +622,7 @@
 								"bonds"
 							]
 						},
-						"bonds": {
-							"type": "array",
-							"items": {
-								"type": "integer"
-							}
-						},
-						"atoms": {
+						"items": {
 							"type": "array",
 							"items": {
 								"type": "integer"
@@ -680,13 +640,7 @@
 								"bonds"
 							]
 						},
-						"bonds": {
-							"type": "array",
-							"items": {
-								"type": "integer"
-							}
-						},
-						"atoms": {
+						"items": {
 							"type": "array",
 							"items": {
 								"type": "integer"
@@ -699,190 +653,56 @@
 				}
 			}
 		}
+```
+### Simple object schema
 
 ```
-### Atom labels schemas
-
-```
-		"special_label": {
-			"type": "string",
-			"enum": [
-				"A",
-				"AH",
-				"Q",
-				"QH",
-				"M",
-				"MH",
-				"X",
-				"XH",
-				"H+",
-				"R",
-				"Pol",
-				"G",
-				"GH",
-				"G*",
-				"GH*",
-				"ACY",
-				"ACH",
-				"ABC",
-				"ABH",
-				"AYL",
-				"AYH",
-				"ALK",
-				"ALH",
-				"AEL",
-				"AEH",
-				"AHC",
-				"AHH",
-				"AOX",
-				"AOH",
-				"CYC",
-				"CYH",
-				"CXX",
-				"CXH",
-				"CBC",
-				"CBH",
-				"ARY",
-				"ARH",
-				"CAL",
-				"CAH",
-				"CEL",
-				"CEH",
-				"CHC",
-				"CHH",
-				"HAR",
-				"HAH"
-			]
-		},
-		"hydrogen_isotope_label": {
-			"type": "string",
-			"enum": [
-				"D",
-				"T"
-			]
-		},
-		"atom_label": {
-			"type": "string",
-			"enum": [
-				"H",
-				"He",
-				"Li",
-				"Be",
-				"B",
-				"C",
-				"N",
-				"O",
-				"F",
-				"Ne",
-				"Na",
-				"Mg",
-				"Al",
-				"Si",
-				"P",
-				"S",
-				"Cl",
-				"Ar",
-				"K",
-				"Ca",
-				"Sc",
-				"Ti",
-				"V",
-				"Cr",
-				"Mn",
-				"Fe",
-				"Co",
-				"Ni",
-				"Cu",
-				"Zn",
-				"Ga",
-				"Ge",
-				"As",
-				"Se",
-				"Br",
-				"Kr",
-				"Rb",
-				"Sr",
-				"Y",
-				"Zr",
-				"Nb",
-				"Mo",
-				"Tc",
-				"Ru",
-				"Rh",
-				"Pd",
-				"Ag",
-				"Cd",
-				"In",
-				"Sn",
-				"Sb",
-				"Te",
-				"I",
-				"Xe",
-				"Cs",
-				"Ba",
-				"La",
-				"Ce",
-				"Pr",
-				"Nd",
-				"Pm",
-				"Sm",
-				"Eu",
-				"Gd",
-				"Tb",
-				"Dy",
-				"Ho",
-				"Er",
-				"Tm",
-				"Yb",
-				"Lu",
-				"Hf",
-				"Ta",
-				"W",
-				"Re",
-				"Os",
-				"Ir",
-				"Pt",
-				"Au",
-				"Hg",
-				"Tl",
-				"Pb",
-				"Bi",
-				"Po",
-				"At",
-				"Rn",
-				"Fr",
-				"Ra",
-				"Ac",
-				"Th",
-				"Pa",
-				"U",
-				"Np",
-				"Pu",
-				"Am",
-				"Cm",
-				"Bk",
-				"Cf",
-				"Es",
-				"Fm",
-				"Md",
-				"No",
-				"Lr",
-				"Rf",
-				"Db",
-				"Sg",
-				"Bh",
-				"Hs",
-				"Mt",
-				"Ds",
-				"Rg",
-				"Cn",
-				"Nh",
-				"Fl",
-				"Mc",
-				"Lv",
-				"Ts",
-				"Og"
-			]
+		"simpleObject": {
+			"type": "object",
+			"required": [
+				"type",
+				"data"
+			],
+			"properties": {
+				"type": {
+					"const": "simpleObject"
+				},
+				"data": {
+					"type": "object",
+					"required": [
+						"mode",
+						"pos"
+					],
+					"properties": {
+						"mode": {
+							"type": "string",
+							"enum": [
+								"line",
+								"rectangle",
+								"circle"
+							]
+						},
+						"pos": {
+							"type": "array",
+							"minItems": 2,
+							"maxItems": 2,
+							"items": {
+								"type": "object",
+								"properties": {
+									"x": {
+										"type": "number"
+									},
+									"y": {
+										"type": "number"
+									},
+									"z": {
+										"type": "number"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
 		}
-	}
 ```
