@@ -100,37 +100,51 @@
 					}
 				},
 				"highlight": {
-					"type": "object",
-					"properties": {
-						"entityType": {
-							"type": "string",
-							"enum": [
-								"atoms",
-								"bonds"
-							]
-						},
-						"items": {
-							"type": "array",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"entityType",
+							"items"
+						],
+						"properties": {
+							"entityType": {
+								"type": "string",
+								"enum": [
+									"atoms",
+									"bonds"
+								]
+							},
 							"items": {
-								"type": "integer"
+								"type": "array",
+								"items": {
+									"type": "integer"
+								}
 							}
 						}
 					}
 				},
 				"selection": {
-					"type": "object",
-					"properties": {
-						"entityType": {
-							"type": "string",
-							"enum": [
-								"atoms",
-								"bonds"
-							]
-						},
-						"items": {
-							"type": "array",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"entityType",
+							"items"
+						],
+						"properties": {
+							"entityType": {
+								"type": "string",
+								"enum": [
+									"atoms",
+									"bonds"
+								]
+							},
 							"items": {
-								"type": "integer"
+								"type": "array",
+								"items": {
+									"type": "integer"
+								}
 							}
 						}
 					}
@@ -140,7 +154,6 @@
 				}
 			}
 		}
-
 ```
 
 ### Atom schema
@@ -613,37 +626,51 @@
 					}
 				},
 				"highlight": {
-					"type": "object",
-					"properties": {
-						"entityType": {
-							"type": "string",
-							"enum": [
-								"atoms",
-								"bonds"
-							]
-						},
-						"items": {
-							"type": "array",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"entityType",
+							"items"
+						],
+						"properties": {
+							"entityType": {
+								"type": "string",
+								"enum": [
+									"atoms",
+									"bonds"
+								]
+							},
 							"items": {
-								"type": "integer"
+								"type": "array",
+								"items": {
+									"type": "integer"
+								}
 							}
 						}
 					}
 				},
 				"selection": {
-					"type": "object",
-					"properties": {
-						"entityType": {
-							"type": "string",
-							"enum": [
-								"atoms",
-								"bonds"
-							]
-						},
-						"items": {
-							"type": "array",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"entityType",
+							"items"
+						],
+						"properties": {
+							"entityType": {
+								"type": "string",
+								"enum": [
+									"atoms",
+									"bonds"
+								]
+							},
 							"items": {
-								"type": "integer"
+								"type": "array",
+								"items": {
+									"type": "integer"
+								}
 							}
 						}
 					}
