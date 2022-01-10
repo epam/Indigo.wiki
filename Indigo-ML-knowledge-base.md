@@ -3,6 +3,7 @@
 https://jcheminf.biomedcentral.com/articles/10.1186/s13321-020-00479-8
 ## Graph Convolutional Networks (GCN)
 https://towardsdatascience.com/graph-convolutional-networks-deep-99d7fee5706f
+https://jcheminf.biomedcentral.com/articles/10.1186/s13321-020-00435-6
 ## Graph Attention Networks (GAT)
 https://petar-v.com/GAT/
 ## Message Passing Neural Networks (MPNN)
